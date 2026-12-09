@@ -24,12 +24,12 @@ Track global shipments across **3,645+ carriers** worldwide with standardized st
 
 ```bash
 # npm
-npm install @17track/sdk@^2.4.0
+npm install 17track@^2.4.0
 
 # pnpm / bun / yarn
-pnpm add @17track/sdk@^2.4.0
-bun add @17track/sdk@^2.4.0
-yarn add @17track/sdk@^2.4.0
+pnpm add 17track@^2.4.0
+bun add 17track@^2.4.0
+yarn add 17track@^2.4.0
 ```
 
 > Zero runtime dependencies. Built on standard Web `fetch` and pure JS constant-time SHA-256 — works natively on **Node.js 18+, Bun, Deno, Cloudflare Workers, and Vercel Edge**.
@@ -39,7 +39,7 @@ yarn add @17track/sdk@^2.4.0
 ## Quick Start
 
 ```ts
-import { TrackingClient, verifyWebhookSignature } from "@17track/sdk";
+import { TrackingClient, verifyWebhookSignature } from "17track";
 
 // Reads 17TRACK_API_KEY from env automatically (or pass apiKey)
 const client = new TrackingClient({
@@ -94,11 +94,11 @@ Versioning follows **`API_MAJOR.API_MINOR.SDK_PATCH`** — pick the major.minor 
 
 | API Version | Branch | SDK Version | Package / Module | Endpoint Prefix | Status |
 | --- | --- | --- | --- | --- | --- |
-| `v2.4` | `main` | `v2.4.0` | `@17track/sdk` | `/track/v2.4` + `/awb/v2` | Latest (Tracking API 2.4 + Air Cargo API 2.0) |
-| `v2.2` | `api/v2.2` | `v2.2.0` | `@17track/sdk` | `/track/v2.2` | Legacy (Tracking API 2.2) |
-| `v2.1` | `api/v2.1` | `v2.1.0` | `@17track/sdk` | `/track/v2.1` | Legacy (Tracking API 2.1) |
-| `v2.0` | `api/v2.0` | `v2.0.0` | `@17track/sdk` | `/track/v2` | Legacy (Tracking API 2.0) |
-| `v1.0` | `api/v1.0` | `v1.0.0` | `@17track/sdk` | `/track/v1` | Deprecated (Tracking API 1.0) |
+| `v2.4` | `main` | `v2.4.0` | `17track` | `/track/v2.4` + `/awb/v2` | Latest (Tracking API 2.4 + Air Cargo API 2.0) |
+| `v2.2` | `api/v2.2` | `v2.2.0` | `17track` | `/track/v2.2` | Legacy (Tracking API 2.2) |
+| `v2.1` | `api/v2.1` | `v2.1.0` | `17track` | `/track/v2.1` | Legacy (Tracking API 2.1) |
+| `v2.0` | `api/v2.0` | `v2.0.0` | `17track` | `/track/v2` | Legacy (Tracking API 2.0) |
+| `v1.0` | `api/v1.0` | `v1.0.0` | `17track` | `/track/v1` | Deprecated (Tracking API 1.0) |
 
 ---
 
