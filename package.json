@@ -1,5 +1,5 @@
 {
-  "name": "@17track/sdk",
+  "name": "17track",
   "version": "2.2.0",
   "description": "Official 17TRACK Tracking API v2.2 SDK supporting 3,645+ global carriers.",
   "license": "MIT",

@@ -48,4 +48,4 @@ function patchDir(dir) {
 }
 
 patchDir(distDir);
-console.log("Built @17track/sdk ESM output in ./dist");
+console.log("Built 17track ESM output in ./dist");

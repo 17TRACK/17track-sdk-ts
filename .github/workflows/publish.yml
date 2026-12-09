@@ -35,11 +35,17 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          TAG_ARGS=""
+          if [[ "${GITHUB_REF_NAME}" != v2.4.* ]]; then
+            DIST_TAG="legacy-${GITHUB_REF_NAME%.*}"
+            TAG_ARGS="--tag ${DIST_TAG}"
+            echo "Publishing legacy version under npm dist-tag: ${DIST_TAG} (preserving latest)"
+          fi
           if [ -n "$NODE_AUTH_TOKEN" ]; then
-            npm publish --provenance --access public
+            npm publish --provenance --access public ${TAG_ARGS}
           else
             unset NODE_AUTH_TOKEN
-            npm publish --provenance --access public
+            npm publish --provenance --access public ${TAG_ARGS}
           fi
 
       - name: Dry-run notice (ENABLE_REGISTRY_PUBLISH != true)
