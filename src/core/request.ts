@@ -3,7 +3,7 @@ import { errorForStatus } from './error';
 declare const process: { env: Record<string, string | undefined>; versions?: { node?: string } } | undefined;
 
 export const DEFAULT_BASE_URL = "https://api.17track.net/track/v2.1";
-const USER_AGENT = "@17track/sdk-node/2.1.0";
+const USER_AGENT = "17track-node/2.1.0";
 const AI_AGENT_ENV_VARS: Record<string, string> = { "CLAUDE_CODE": "claude-code", "CURSOR_AGENT": "cursor", "CLINE_ACTIVE": "cline", "WINDSURF_ACTIVE": "windsurf", "COPILOT_AGENT": "copilot" };
 const DEFAULT_TIMEOUT_MS = 60000;
 const MAX_RETRIES = 2;

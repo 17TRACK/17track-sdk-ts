@@ -22,12 +22,12 @@
 
 ```bash
 # npm
-npm install @17track/sdk@^2.1.0
+npm install 17track@^2.1.0
 
 # pnpm / bun / yarn
-pnpm add @17track/sdk@^2.1.0
-bun add @17track/sdk@^2.1.0
-yarn add @17track/sdk@^2.1.0
+pnpm add 17track@^2.1.0
+bun add 17track@^2.1.0
+yarn add 17track@^2.1.0
 ```
 
 > 零第三方运行时依赖，基于标准 Web `fetch` 与纯 JS 常量时间 SHA-256，原生兼容 **Node.js 18+、Bun、Deno、Cloudflare Workers 与 Vercel Edge**。
@@ -37,7 +37,7 @@ yarn add @17track/sdk@^2.1.0
 ## 快速开始
 
 ```ts
-import { TrackingClient, verifyWebhookSignature } from "@17track/sdk";
+import { TrackingClient, verifyWebhookSignature } from "17track";
 
 // 自动读取环境变量 17TRACK_API_KEY（或显式传入 apiKey）
 const client = new TrackingClient({
@@ -88,11 +88,11 @@ const ok = verifyWebhookSignature(rawRequestBody, signHeader, process.env["17TRA
 
 | API 版本 | 仓库分支 | SDK 版本 | 包名 / 模块路径 | 接口前缀 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| `v2.4` | `main` | `v2.4.0` | `@17track/sdk` | `/track/v2.4` + `/awb/v2` | 最新版（包裹追踪 API 2.4 + 航空货运 API 2.0） |
-| `v2.2` | `api/v2.2` | `v2.2.0` | `@17track/sdk` | `/track/v2.2` | 历史版本（包裹追踪 API 2.2） |
-| `v2.1` | `api/v2.1` | `v2.1.0` | `@17track/sdk` | `/track/v2.1` | 历史版本（包裹追踪 API 2.1） |
-| `v2.0` | `api/v2.0` | `v2.0.0` | `@17track/sdk` | `/track/v2` | 历史版本（包裹追踪 API 2.0） |
-| `v1.0` | `api/v1.0` | `v1.0.0` | `@17track/sdk` | `/track/v1` | 已弃用（包裹追踪 API 1.0） |
+| `v2.4` | `main` | `v2.4.0` | `17track` | `/track/v2.4` + `/awb/v2` | 最新版（包裹追踪 API 2.4 + 航空货运 API 2.0） |
+| `v2.2` | `api/v2.2` | `v2.2.0` | `17track` | `/track/v2.2` | 历史版本（包裹追踪 API 2.2） |
+| `v2.1` | `api/v2.1` | `v2.1.0` | `17track` | `/track/v2.1` | 历史版本（包裹追踪 API 2.1） |
+| `v2.0` | `api/v2.0` | `v2.0.0` | `17track` | `/track/v2` | 历史版本（包裹追踪 API 2.0） |
+| `v1.0` | `api/v1.0` | `v1.0.0` | `17track` | `/track/v1` | 已弃用（包裹追踪 API 1.0） |
 
 ---
 
