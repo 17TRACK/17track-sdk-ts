@@ -1,0 +1,55 @@
+{
+  "name": "@17track/sdk",
+  "version": "2.2.0",
+  "description": "Official 17TRACK Tracking API v2.2 SDK supporting 3,645+ global carriers.",
+  "license": "MIT",
+  "author": "17TRACK <develop@17track.net>",
+  "homepage": "https://api.17track.net/en/doc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/17TRACK/17track-sdk-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/17TRACK/17track-sdk-ts/issues"
+  },
+  "keywords": [
+    "17track",
+    "tracking",
+    "logistics",
+    "shipment",
+    "air-cargo",
+    "awb",
+    "sdk",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}
