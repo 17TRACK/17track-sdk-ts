@@ -1,0 +1,53 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  verify-and-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node --input-type=module -e "import { TrackingClient, verifyWebhookSignature } from './dist/index.js'; console.log(typeof TrackingClient, typeof verifyWebhookSignature);"
+      - run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarball
+          path: "*.tgz"
+
+      - name: Publish to npm (OIDC Trusted Publishing / NPM_TOKEN)
+        if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_REGISTRY_PUBLISH == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            npm publish --provenance --access public
+          else
+            unset NODE_AUTH_TOKEN
+            npm publish --provenance --access public
+          fi
+
+      - name: Dry-run notice (ENABLE_REGISTRY_PUBLISH != true)
+        if: vars.ENABLE_REGISTRY_PUBLISH != 'true'
+        run: echo "Skipping live npm publish (set repository variable ENABLE_REGISTRY_PUBLISH=true after making repo public)."
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_REGISTRY_PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" *.tgz --title "${GITHUB_REF_NAME}" --generate-notes

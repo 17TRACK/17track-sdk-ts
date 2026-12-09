@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "api/**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify Node ESM import
+        run: node --input-type=module -e "import { TrackingClient, verifyWebhookSignature } from './dist/index.js'; if (typeof TrackingClient !== 'function' || typeof verifyWebhookSignature !== 'function') process.exit(1); console.log('ESM import OK');"
+      - name: Pack dry-run
+        run: npm pack --dry-run
